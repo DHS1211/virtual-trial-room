@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  /* Modern E-commerce Colors - Overridden for Single Dark Theme */
+  --color-primary: #3B82F6;
+  --color-secondary: #9CA3AF;
+  
+  /* Theme-aware mappings - Standardized to Dark Theme */
+  --color-page-bg: #0B1220;
+  --color-text-main: #F9FAFB;
+  --color-text-muted: #9CA3AF;
+  --color-card-bg: #111827;
+  --color-card-border: rgba(59, 130, 246, 0.2);
+  --color-nav-bg: rgba(11, 18, 32, 0.9);
+
+  /* App.css variables */
+  --accent: #3B82F6;
+  --accent-bg: rgba(59, 130, 246, 0.1);
+  --accent-border: rgba(59, 130, 246, 0.3);
+  --border: rgba(59, 130, 246, 0.2);
+  
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+}
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 500; /* Increased for better readability */
+
+  /* Single Consistent Premium Theme Variables */
+  --primary-color: #3B82F6; /* Neon Blue */
+  --bg-color: #0B1220; /* Deep Navy Blue */
+  --text-color: #F9FAFB; /* Main Text */
+  --text-muted: #9CA3AF; /* Secondary Text */
+  --card-bg: #111827; /* Dark Card Background */
+  --card-bg-hover: #1F2937; /* Lighter Card Background for hover */
+  --border-color: rgba(59, 130, 246, 0.2); /* Subtle blue border */
+  --nav-bg: rgba(11, 18, 32, 0.9);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --radius-main: 16px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Micro-interactions & Animations */
+.hover-scale {
+  transition: var(--transition-smooth);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.outfit-card-hover {
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.outfit-card-hover:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.outfit-card-selected {
+  transform: scale(1.03);
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.3), inset 0 0 10px rgba(59, 130, 246, 0.1);
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Ripple Effect Styles */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.btn-interactive {
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-interactive:active {
+  transform: scale(0.96);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Global Transition for smooth theme switching */
+* {
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Futuristic Virtual Trial Room Theme */
+.futuristic-bg {
+  background: #0B1220;
+  position: relative;
+  overflow: hidden;
+}
+
+.futuristic-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(rgba(59, 130, 246, 0.05) 1.5px, transparent 1.5px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.neon-border {
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.1), inset 0 0 10px rgba(59, 130, 246, 0.05);
+  border-radius: var(--radius-main);
+}
+
+.neon-glow {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+}
+
+.neon-text {
+  color: #F9FAFB;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  font-weight: 600;
+}
+
+.glass-dark {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-main);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.3);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.5);
+}
+
+/* Ensure no layout shift for AR elements */
+#video, #canvas, .trial-room-container {
+  transition: none !important;
+}
+
+/* Base styles for cards in both modes */
+.dashboard-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Global Transition for smooth theme switching */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
